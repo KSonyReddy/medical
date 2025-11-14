@@ -1,0 +1,29 @@
+{
+  "name": "rural-health-records",
+  "version": "1.0.0",
+  "description": "Offline-first digital health records for rural patients",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "webpack --mode production"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "sqlite3": "^5.1.6",
+    "better-sqlite3": "^8.7.0"
+  },
+  "devDependencies": {
+    "css-loader": "^6.8.1",
+    "html-webpack-plugin": "^5.5.3",
+    "http-server": "^14.1.1",
+    "style-loader": "^3.3.3",
+    "webpack": "^5.88.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.2.2"
+  },
+  "keywords": ["healthcare", "offline", "rural", "telemedicine", "pwa"],
+  "author": "Rural Health Initiative",
+  "license": "MIT"
+}

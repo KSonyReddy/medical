@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Export Data - Rural Health Records</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .nav-breadcrumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        .nav-breadcrumb a {
+            color: white;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+        
+        .nav-breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .main-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .export-section {
+            margin-bottom: 30px;
+        }
+        
+        .export-section h2 {
+            color: #495057;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .export-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .export-card {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .export-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .export-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .export-card h3 {
+            color: #495057;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .export-card p {
+            color: #6c757d;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .btn-warning {
+            background: #ffc107;
+            color: #212529;
+        }
+        
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .stats-section {
+            background: #e9ecef;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: #6c757d;
+            font-weight: 500;
+        }
+        
+        .backup-section {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .backup-section h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+        
+        .backup-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1000;
+            font-weight: 500;
+            color: white;
+        }
+        
+        .notification.success {
+            background: #28a745;
+        }
+        
+        .notification.error {
+            background: #dc3545;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .export-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .backup-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📤 Export Data</h1>
+            <p>Export and backup your health records data</p>
+        </div>
+        
+        <div class="nav-breadcrumb">
+            <a href="/">🏠 Home</a> > <a href="/export-data">Export Data</a>
+        </div>
+        
+        <div class="main-content">
+            <div class="stats-section">
+                <h2 style="text-align: center; margin-bottom: 20px; color: #495057;">Database Statistics</h2>
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalPatients">-</div>
+                        <div class="stat-label">Total Patients</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalRecords">-</div>
+                        <div class="stat-label">Medical Records</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="malePatients">-</div>
+                        <div class="stat-label">Male Patients</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="femalePatients">-</div>
+                        <div class="stat-label">Female Patients</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="export-section">
+                <h2>Export Options</h2>
+                <div class="export-options">
+                    <div class="export-card" onclick="exportAllData()">
+                        <span class="export-icon">📊</span>
+                        <h3>Export All Data</h3>
+                        <p>Download complete database backup including all patients and medical records</p>
+                        <button class="btn btn-primary">Download Complete Backup</button>
+                    </div>
+                    
+                    <div class="export-card" onclick="exportPatients()">
+                        <span class="export-icon">👥</span>
+                        <h3>Export Patients Only</h3>
+                        <p>Download patient information and demographics data</p>
+                        <button class="btn btn-success">Download Patients</button>
+                    </div>
+                    
+                    <div class="export-card" onclick="exportRecords()">
+                        <span class="export-icon">📋</span>
+                        <h3>Export Medical Records</h3>
+                        <p>Download all medical records and visit history</p>
+                        <button class="btn btn-warning">Download Records</button>
+                    </div>
+                    
+                    <div class="export-card" onclick="exportStatistics()">
+                        <span class="export-icon">📈</span>
+                        <h3>Export Statistics</h3>
+                        <p>Download system statistics and analytics report</p>
+                        <button class="btn btn-danger">Download Statistics</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="backup-section">
+                <h3>🔄 Data Management</h3>
+                <p>Manage your data with backup and restore functionality</p>
+                <div class="backup-actions">
+                    <button class="btn btn-primary" onclick="createBackup()">Create Backup</button>
+                    <button class="btn btn-warning" onclick="showRestoreDialog()">Restore Data</button>
+                    <button class="btn btn-danger" onclick="clearAllData()">Clear All Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        class ExportData {
+            constructor() {
+                this.apiBase = '/api';
+                this.init();
+            }
+            
+            async init() {
+                await this.loadStatistics();
+            }
+            
+            async loadStatistics() {
+                try {
+                    const response = await fetch(`${this.apiBase}/statistics`);
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        const stats = result.data;
+                        document.getElementById('totalPatients').textContent = stats.totalPatients;
+                        document.getElementById('totalRecords').textContent = stats.totalRecords;
+                        document.getElementById('malePatients').textContent = stats.genderStats.find(g => g.gender === 'male')?.count || 0;
+                        document.getElementById('femalePatients').textContent = stats.genderStats.find(g => g.gender === 'female')?.count || 0;
+                    }
+                } catch (error) {
+                    console.error('Error loading statistics:', error);
+                    this.showError('Failed to load statistics');
+                }
+            }
+            
+            async exportAllData() {
+                try {
+                    const response = await fetch(`${this.apiBase}/backup`);
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        this.downloadJSON(result.data, 'health_records_backup.json');
+                        this.showSuccess('Complete backup downloaded successfully!');
+                    } else {
+                        this.showError('Failed to export data');
+                    }
+                } catch (error) {
+                    console.error('Error exporting data:', error);
+                    this.showError('Failed to export data');
+                }
+            }
+            
+            async exportPatients() {
+                try {
+                    const response = await fetch(`${this.apiBase}/patients`);
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        this.downloadJSON(result.data, 'patients_export.json');
+                        this.showSuccess('Patients data exported successfully!');
+                    } else {
+                        this.showError('Failed to export patients');
+                    }
+                } catch (error) {
+                    console.error('Error exporting patients:', error);
+                    this.showError('Failed to export patients');
+                }
+            }
+            
+            async exportRecords() {
+                try {
+                    // Get all patients first
+                    const patientsResponse = await fetch(`${this.apiBase}/patients`);
+                    const patientsResult = await patientsResponse.json();
+                    
+                    if (patientsResult.success) {
+                        const allRecords = [];
+                        
+                        // Get records for each patient
+                        for (const patient of patientsResult.data) {
+                            const recordsResponse = await fetch(`${this.apiBase}/patients/${patient.id}/records`);
+                            const recordsResult = await recordsResponse.json();
+                            
+                            if (recordsResult.success) {
+                                allRecords.push(...recordsResult.data);
+                            }
+                        }
+                        
+                        this.downloadJSON(allRecords, 'medical_records_export.json');
+                        this.showSuccess('Medical records exported successfully!');
+                    } else {
+                        this.showError('Failed to export records');
+                    }
+                } catch (error) {
+                    console.error('Error exporting records:', error);
+                    this.showError('Failed to export records');
+                }
+            }
+            
+            async exportStatistics() {
+                try {
+                    const response = await fetch(`${this.apiBase}/statistics`);
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        this.downloadJSON(result.data, 'statistics_export.json');
+                        this.showSuccess('Statistics exported successfully!');
+                    } else {
+                        this.showError('Failed to export statistics');
+                    }
+                } catch (error) {
+                    console.error('Error exporting statistics:', error);
+                    this.showError('Failed to export statistics');
+                }
+            }
+            
+            async createBackup() {
+                try {
+                    const response = await fetch(`${this.apiBase}/backup`);
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        this.downloadJSON(result.data, `backup_${new Date().toISOString().split('T')[0]}.json`);
+                        this.showSuccess('Backup created successfully!');
+                    } else {
+                        this.showError('Failed to create backup');
+                    }
+                } catch (error) {
+                    console.error('Error creating backup:', error);
+                    this.showError('Failed to create backup');
+                }
+            }
+            
+            showRestoreDialog() {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = '.json';
+                input.onchange = (e) => {
+                    const file = e.target.files[0];
+                    if (file) {
+                        this.restoreData(file);
+                    }
+                };
+                input.click();
+            }
+            
+            async restoreData(file) {
+                try {
+                    const text = await file.text();
+                    const data = JSON.parse(text);
+                    
+                    const response = await fetch(`${this.apiBase}/restore`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(data)
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        this.showSuccess('Data restored successfully!');
+                        this.loadStatistics();
+                    } else {
+                        this.showError('Failed to restore data: ' + result.error);
+                    }
+                } catch (error) {
+                    console.error('Error restoring data:', error);
+                    this.showError('Failed to restore data');
+                }
+            }
+            
+            async clearAllData() {
+                if (confirm('Are you sure you want to clear ALL data? This action cannot be undone!')) {
+                    if (confirm('This will permanently delete all patients and medical records. Are you absolutely sure?')) {
+                        try {
+                            // Delete all patients (records will be deleted automatically due to foreign key)
+                            const patientsResponse = await fetch(`${this.apiBase}/patients`);
+                            const patientsResult = await patientsResponse.json();
+                            
+                            if (patientsResult.success) {
+                                for (const patient of patientsResult.data) {
+                                    await fetch(`${this.apiBase}/patients/${patient.id}`, {
+                                        method: 'DELETE'
+                                    });
+                                }
+                                
+                                this.showSuccess('All data cleared successfully!');
+                                this.loadStatistics();
+                            } else {
+                                this.showError('Failed to clear data');
+                            }
+                        } catch (error) {
+                            console.error('Error clearing data:', error);
+                            this.showError('Failed to clear data');
+                        }
+                    }
+                }
+            }
+            
+            downloadJSON(data, filename) {
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+            
+            showSuccess(message) {
+                this.showNotification(message, 'success');
+            }
+            
+            showError(message) {
+                this.showNotification(message, 'error');
+            }
+            
+            showNotification(message, type) {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.textContent = message;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            }
+        }
+        
+        // Global functions
+        function exportAllData() {
+            window.exportData.exportAllData();
+        }
+        
+        function exportPatients() {
+            window.exportData.exportPatients();
+        }
+        
+        function exportRecords() {
+            window.exportData.exportRecords();
+        }
+        
+        function exportStatistics() {
+            window.exportData.exportStatistics();
+        }
+        
+        function createBackup() {
+            window.exportData.createBackup();
+        }
+        
+        function showRestoreDialog() {
+            window.exportData.showRestoreDialog();
+        }
+        
+        function clearAllData() {
+            window.exportData.clearAllData();
+        }
+        
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            window.exportData = new ExportData();
+        });
+    </script>
+</body>
+</html>

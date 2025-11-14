@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Records - Rural Health Records</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .nav-breadcrumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        .nav-breadcrumb a {
+            color: white;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+        
+        .nav-breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .main-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            color: #6c757d;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+        
+        .tab:hover {
+            color: #667eea;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+        }
+        
+        .form-section h2 {
+            color: #495057;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #495057;
+        }
+        
+        .form-group label.required::after {
+            content: " *";
+            color: #dc3545;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .records-list {
+            margin-top: 20px;
+        }
+        
+        .record-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .record-card:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .record-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .record-date {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .record-doctor {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .record-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .detail-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #495057;
+        }
+        
+        .record-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .no-records {
+            text-align: center;
+            padding: 40px;
+            color: #6c757d;
+        }
+        
+        .no-records h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .patient-selector {
+            margin-bottom: 20px;
+        }
+        
+        .patient-selector select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .patient-selector select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1000;
+            font-weight: 500;
+            color: white;
+        }
+        
+        .notification.success {
+            background: #28a745;
+        }
+        
+        .notification.error {
+            background: #dc3545;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .record-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .record-actions {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Medical Records</h1>
+            <p>Manage patient medical records and visit history</p>
+        </div>
+        
+        <div class="nav-breadcrumb">
+            <a href="/">🏠 Home</a> > <a href="/medical-reports">Medical Records</a>
+        </div>
+        
+        <div class="main-content">
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('add-record')">Add New Record</button>
+                <button class="tab" onclick="showTab('view-records')">View Records</button>
+            </div>
+            
+            <div id="add-record" class="tab-content active">
+                <div class="form-section">
+                    <h2>Add Medical Record</h2>
+                    <form id="recordForm">
+                        <div class="patient-selector">
+                            <label for="patientSelect" class="required">Select Patient</label>
+                            <select id="patientSelect" required>
+                                <option value="">Choose a patient...</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="visitDate" class="required">Visit Date</label>
+                                <input type="date" id="visitDate" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="doctorName" class="required">Doctor Name</label>
+                                <input type="text" id="doctorName" class="form-control" required placeholder="Enter doctor's name">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="diagnosis" class="required">Diagnosis</label>
+                            <input type="text" id="diagnosis" class="form-control" required placeholder="Enter diagnosis">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="treatment">Treatment</label>
+                            <textarea id="treatment" class="form-control" rows="3" placeholder="Enter treatment details"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="prescription">Prescription</label>
+                            <textarea id="prescription" class="form-control" rows="3" placeholder="Enter prescription details"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="notes">Additional Notes</label>
+                            <textarea id="notes" class="form-control" rows="3" placeholder="Enter any additional notes"></textarea>
+                        </div>
+                        
+                        <div style="display: flex; gap: 15px; justify-content: center; margin-top: 30px;">
+                            <button type="submit" class="btn btn-primary">Add Record</button>
+                            <button type="button" class="btn btn-secondary" onclick="resetRecordForm()">Reset</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div id="view-records" class="tab-content">
+                <div class="form-section">
+                    <h2>View Medical Records</h2>
+                    <div class="patient-selector">
+                        <label for="viewPatientSelect">Select Patient to View Records</label>
+                        <select id="viewPatientSelect" onchange="loadPatientRecords()">
+                            <option value="">Choose a patient...</option>
+                        </select>
+                    </div>
+                    
+                    <div class="records-list" id="recordsList">
+                        <div class="no-records">
+                            <h3>Select a patient to view records</h3>
+                            <p>Choose a patient from the dropdown above</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        class MedicalRecords {
+            constructor() {
+                this.apiBase = '/api';
+                this.patients = [];
+                this.init();
+            }
+            
+            async init() {
+                await this.loadPatients();
+                this.setupEventListeners();
+                this.setDefaultDate();
+            }
+            
+            setupEventListeners() {
+                document.getElementById('recordForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.addRecord();
+                });
+            }
+            
+            setDefaultDate() {
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById('visitDate').value = today;
+            }
+            
+            async loadPatients() {
+                try {
+                    const response = await fetch(`${this.apiBase}/patients`);
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        this.patients = result.data;
+                        this.populatePatientSelects();
+                    }
+                } catch (error) {
+                    console.error('Error loading patients:', error);
+                    this.showError('Failed to load patients');
+                }
+            }
+            
+            populatePatientSelects() {
+                const patientSelect = document.getElementById('patientSelect');
+                const viewPatientSelect = document.getElementById('viewPatientSelect');
+                
+                // Clear existing options
+                patientSelect.innerHTML = '<option value="">Choose a patient...</option>';
+                viewPatientSelect.innerHTML = '<option value="">Choose a patient...</option>';
+                
+                // Add patient options
+                this.patients.forEach(patient => {
+                    const option1 = document.createElement('option');
+                    option1.value = patient.id;
+                    option1.textContent = `${patient.name} (${patient.patient_id})`;
+                    patientSelect.appendChild(option1);
+                    
+                    const option2 = document.createElement('option');
+                    option2.value = patient.id;
+                    option2.textContent = `${patient.name} (${patient.patient_id})`;
+                    viewPatientSelect.appendChild(option2);
+                });
+            }
+            
+            async addRecord() {
+                const formData = {
+                    patientId: parseInt(document.getElementById('patientSelect').value),
+                    visitDate: document.getElementById('visitDate').value,
+                    doctorName: document.getElementById('doctorName').value,
+                    diagnosis: document.getElementById('diagnosis').value,
+                    treatment: document.getElementById('treatment').value,
+                    prescription: document.getElementById('prescription').value,
+                    notes: document.getElementById('notes').value
+                };
+                
+                // Validate required fields
+                if (!formData.patientId || !formData.visitDate || !formData.doctorName || !formData.diagnosis) {
+                    this.showError('Please fill in all required fields');
+                    return;
+                }
+                
+                try {
+                    const response = await fetch(`${this.apiBase}/records`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(formData)
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        this.showSuccess('Medical record added successfully!');
+                        this.resetRecordForm();
+                    } else {
+                        this.showError('Failed to add record: ' + result.error);
+                    }
+                } catch (error) {
+                    console.error('Error adding record:', error);
+                    this.showError('Failed to add record. Please check your connection.');
+                }
+            }
+            
+            async loadPatientRecords() {
+                const patientId = document.getElementById('viewPatientSelect').value;
+                const recordsList = document.getElementById('recordsList');
+                
+                if (!patientId) {
+                    recordsList.innerHTML = `
+                        <div class="no-records">
+                            <h3>Select a patient to view records</h3>
+                            <p>Choose a patient from the dropdown above</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                try {
+                    const response = await fetch(`${this.apiBase}/patients/${patientId}/records`);
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        this.displayRecords(result.data);
+                    } else {
+                        this.showError('Failed to load records');
+                    }
+                } catch (error) {
+                    console.error('Error loading records:', error);
+                    this.showError('Failed to load records');
+                }
+            }
+            
+            displayRecords(records) {
+                const recordsList = document.getElementById('recordsList');
+                
+                if (records.length === 0) {
+                    recordsList.innerHTML = `
+                        <div class="no-records">
+                            <h3>No records found</h3>
+                            <p>This patient has no medical records yet</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                recordsList.innerHTML = records.map(record => `
+                    <div class="record-card">
+                        <div class="record-header">
+                            <div class="record-date">${new Date(record.visit_date).toLocaleDateString()}</div>
+                            <div class="record-doctor">Dr. ${record.doctor_name}</div>
+                        </div>
+                        
+                        <div class="record-details">
+                            <div class="detail-item">
+                                <div class="detail-label">Diagnosis</div>
+                                <div class="detail-value">${record.diagnosis}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Treatment</div>
+                                <div class="detail-value">${record.treatment || 'N/A'}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Prescription</div>
+                                <div class="detail-value">${record.prescription || 'N/A'}</div>
+                            </div>
+                        </div>
+                        
+                        ${record.notes ? `
+                            <div class="detail-item">
+                                <div class="detail-label">Notes</div>
+                                <div class="detail-value">${record.notes}</div>
+                            </div>
+                        ` : ''}
+                        
+                        <div class="record-actions">
+                            <button class="btn btn-danger" onclick="deleteRecord(${record.id})">Delete Record</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            resetRecordForm() {
+                document.getElementById('recordForm').reset();
+                this.setDefaultDate();
+                this.showSuccess('Form reset successfully');
+            }
+            
+            showSuccess(message) {
+                this.showNotification(message, 'success');
+            }
+            
+            showError(message) {
+                this.showNotification(message, 'error');
+            }
+            
+            showNotification(message, type) {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.textContent = message;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            }
+        }
+        
+        // Global functions
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab button
+            event.target.classList.add('active');
+        }
+        
+        function loadPatientRecords() {
+            window.medicalRecords.loadPatientRecords();
+        }
+        
+        function resetRecordForm() {
+            window.medicalRecords.resetRecordForm();
+        }
+        
+        async function deleteRecord(recordId) {
+            if (confirm('Are you sure you want to delete this record?')) {
+                try {
+                    const response = await fetch(`/api/records/${recordId}`, {
+                        method: 'DELETE'
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        window.medicalRecords.showSuccess('Record deleted successfully');
+                        window.medicalRecords.loadPatientRecords();
+                    } else {
+                        window.medicalRecords.showError('Failed to delete record');
+                    }
+                } catch (error) {
+                    console.error('Error deleting record:', error);
+                    window.medicalRecords.showError('Failed to delete record');
+                }
+            }
+        }
+        
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            window.medicalRecords = new MedicalRecords();
+        });
+    </script>
+</body>
+</html>

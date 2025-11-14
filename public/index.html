@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rural Health Records</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+        
+        .navigation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .nav-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .nav-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .nav-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #495057;
+        }
+        
+        .nav-card p {
+            color: #6c757d;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .nav-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+        
+        .stats-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            color: white;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .navigation-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .nav-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 Rural Health Records</h1>
+            <p>Digital Health Management System</p>
+        </div>
+        
+        <div class="navigation-grid">
+            <a href="/add-patient" class="nav-card">
+                <span class="nav-icon">👤</span>
+                <h2>Add Patient</h2>
+                <p>Register new patients in the health records database. Patient ID is mandatory but can be in any format.</p>
+                <span class="btn">Add New Patient</span>
+            </a>
+            
+            <a href="/medical-reports" class="nav-card">
+                <span class="nav-icon">📋</span>
+                <h2>Medical Records</h2>
+                <p>View and manage patient medical records, add new visit records, and track treatment history.</p>
+                <span class="btn">View Records</span>
+            </a>
+            
+            <a href="/search-patients" class="nav-card">
+                <span class="nav-icon">🔍</span>
+                <h2>Search Patients</h2>
+                <p>Search for patients by name, ID, village, or any other criteria. Quick patient lookup and details.</p>
+                <span class="btn">Search Now</span>
+            </a>
+            
+            <a href="/export-data" class="nav-card">
+                <span class="nav-icon">📤</span>
+                <h2>Export Data</h2>
+                <p>Export patient data, medical records, and generate reports. Backup and download functionality.</p>
+                <span class="btn">Export Data</span>
+            </a>
+        </div>
+        
+        <div class="stats-section">
+            <h2>System Statistics</h2>
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalPatients">-</div>
+                    <div class="stat-label">Total Patients</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="totalRecords">-</div>
+                    <div class="stat-label">Medical Records</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="malePatients">-</div>
+                    <div class="stat-label">Male Patients</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="femalePatients">-</div>
+                    <div class="stat-label">Female Patients</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        class Dashboard {
+            constructor() {
+                this.apiBase = '/api';
+                this.init();
+            }
+            
+            async init() {
+                await this.loadStatistics();
+            }
+            
+            async loadStatistics() {
+                try {
+                    const response = await fetch(`${this.apiBase}/statistics`);
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        const stats = result.data;
+                        document.getElementById('totalPatients').textContent = stats.totalPatients;
+                        document.getElementById('totalRecords').textContent = stats.totalRecords;
+                        document.getElementById('malePatients').textContent = stats.genderStats.find(g => g.gender === 'male')?.count || 0;
+                        document.getElementById('femalePatients').textContent = stats.genderStats.find(g => g.gender === 'female')?.count || 0;
+                    }
+                } catch (error) {
+                    console.error('Error loading statistics:', error);
+                    // Show error state
+                    document.getElementById('totalPatients').textContent = '?';
+                    document.getElementById('totalRecords').textContent = '?';
+                    document.getElementById('malePatients').textContent = '?';
+                    document.getElementById('femalePatients').textContent = '?';
+                }
+            }
+        }
+        
+        // Initialize dashboard when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new Dashboard();
+        });
+    </script>
+</body>
+</html>

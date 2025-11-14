@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Patient - Rural Health Records</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .nav-breadcrumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        .nav-breadcrumb a {
+            color: white;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+        
+        .nav-breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .main-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+        }
+        
+        .form-section h2 {
+            color: #495057;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #495057;
+        }
+        
+        .form-group label.required::after {
+            content: " *";
+            color: #dc3545;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-control.error {
+            border-color: #dc3545;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1000;
+            font-weight: 500;
+            color: white;
+        }
+        
+        .notification.success {
+            background: #28a745;
+        }
+        
+        .notification.error {
+            background: #dc3545;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👤 Add New Patient</h1>
+            <p>Register a new patient in the health records database</p>
+        </div>
+        
+        <div class="nav-breadcrumb">
+            <a href="/">🏠 Home</a> > <a href="/add-patient">Add Patient</a>
+        </div>
+        
+        <div class="main-content">
+            <div class="form-section">
+                <h2>Patient Information</h2>
+                <form id="patientForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patientName" class="required">Patient Name</label>
+                            <input type="text" id="patientName" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="patientId" class="required">Patient ID</label>
+                            <input type="text" id="patientId" class="form-control" required placeholder="Enter any format (e.g., 123, ABC-123, or leave empty for auto-generation)">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" class="form-control" min="0" max="120">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" class="form-control">
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="village">Village</label>
+                            <input type="text" id="village" class="form-control" placeholder="Enter village name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="+91">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="emergencyContact">Emergency Contact</label>
+                        <input type="text" id="emergencyContact" class="form-control" placeholder="Name and phone number">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Add Patient</button>
+                        <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset Form</button>
+                        <a href="/" class="btn btn-secondary">Back to Dashboard</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        class AddPatient {
+            constructor() {
+                this.apiBase = '/api';
+                this.init();
+            }
+            
+            init() {
+                this.setupEventListeners();
+            }
+            
+            setupEventListeners() {
+                document.getElementById('patientForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.addPatient();
+                });
+                
+                // Auto-generate patient ID
+                document.getElementById('patientName').addEventListener('input', (e) => {
+                    this.generatePatientId();
+                });
+            }
+            
+            generatePatientId() {
+                const name = document.getElementById('patientName').value;
+                if (name && !document.getElementById('patientId').value) {
+                    const initials = name.split(' ').map(n => n[0]).join('').toUpperCase();
+                    const timestamp = Date.now().toString().slice(-4);
+                    document.getElementById('patientId').value = `PAT-${initials}-${timestamp}`;
+                }
+            }
+            
+            async addPatient() {
+                const formData = {
+                    name: document.getElementById('patientName').value,
+                    patientId: document.getElementById('patientId').value,
+                    age: parseInt(document.getElementById('age').value) || null,
+                    gender: document.getElementById('gender').value,
+                    village: document.getElementById('village').value,
+                    phone: document.getElementById('phone').value,
+                    emergencyContact: document.getElementById('emergencyContact').value
+                };
+                
+                // Validate required fields
+                if (!formData.name) {
+                    this.showError('Patient name is required');
+                    return;
+                }
+                
+                if (!formData.patientId) {
+                    this.showError('Patient ID is required');
+                    return;
+                }
+                
+                // Auto-generate patient ID if empty
+                if (!formData.patientId.trim()) {
+                    const initials = formData.name.split(' ').map(n => n[0]).join('').toUpperCase();
+                    const timestamp = Date.now().toString().slice(-4);
+                    formData.patientId = `PAT-${initials}-${timestamp}`;
+                }
+                
+                try {
+                    const response = await fetch(`${this.apiBase}/patients`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(formData)
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        this.showSuccess('Patient added successfully to database!');
+                        this.resetForm();
+                        
+                        // Show success message with patient details
+                        setTimeout(() => {
+                            this.showPatientAdded(formData);
+                        }, 1000);
+                    } else {
+                        this.showError('Failed to add patient: ' + result.error);
+                    }
+                } catch (error) {
+                    console.error('Error adding patient:', error);
+                    this.showError('Failed to add patient. Please check your connection.');
+                }
+            }
+            
+            // Removed patient ID format validation - now accepts any format or auto-generates
+            
+            showPatientAdded(patientData) {
+                const successDiv = document.createElement('div');
+                successDiv.className = 'success-message';
+                successDiv.innerHTML = `
+                    <h3>✅ Patient Successfully Added to Database!</h3>
+                    <p><strong>Name:</strong> ${patientData.name}</p>
+                    <p><strong>Patient ID:</strong> ${patientData.patientId}</p>
+                    <p><strong>Age:</strong> ${patientData.age || 'N/A'}</p>
+                    <p><strong>Village:</strong> ${patientData.village || 'N/A'}</p>
+                    <p>Data is now permanently stored in the database.</p>
+                `;
+                
+                document.querySelector('.form-section').insertBefore(successDiv, document.getElementById('patientForm'));
+                
+                // Remove success message after 5 seconds
+                setTimeout(() => {
+                    successDiv.remove();
+                }, 5000);
+            }
+            
+            resetForm() {
+                document.getElementById('patientForm').reset();
+                this.showSuccess('Form reset successfully');
+            }
+            
+            showSuccess(message) {
+                this.showNotification(message, 'success');
+            }
+            
+            showError(message) {
+                this.showNotification(message, 'error');
+            }
+            
+            showNotification(message, type) {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.textContent = message;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            }
+        }
+        
+        // Global function for reset button
+        function resetForm() {
+            window.addPatient.resetForm();
+        }
+        
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            window.addPatient = new AddPatient();
+        });
+    </script>
+</body>
+</html>

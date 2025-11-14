@@ -1,0 +1,60 @@
+{
+  "patients": [
+    {
+      "id": 1,
+      "patient_id": "PAT-C-2884",
+      "name": "chinnari",
+      "age": 18,
+      "gender": "female",
+      "village": "nalgonda",
+      "phone": "9390348231",
+      "emergency_contact": "9390348231",
+      "created_at": "2025-09-20T14:04:58.532Z"
+    },
+    {
+      "id": 2,
+      "patient_id": "124",
+      "name": "chinnari",
+      "age": 19,
+      "gender": "female",
+      "village": "nalgonda",
+      "phone": "9390348231",
+      "emergency_contact": "9390348231",
+      "created_at": "2025-09-20T14:20:20.840Z"
+    },
+    {
+      "id": 3,
+      "patient_id": "PAT-S-7664",
+      "name": "sony reddy",
+      "age": 20,
+      "gender": "female",
+      "village": "nalgonda",
+      "phone": "9390348231",
+      "emergency_contact": "9390348231",
+      "created_at": "2025-09-20T16:21:08.348Z"
+    },
+    {
+      "id": 4,
+      "patient_id": "PAT-SR-8985",
+      "name": "sony reddy",
+      "age": 18,
+      "gender": "female",
+      "village": "nalgonda",
+      "phone": "9390348231",
+      "emergency_contact": "",
+      "created_at": "2025-09-20T16:43:10.410Z"
+    },
+    {
+      "id": 5,
+      "patient_id": "ABC-20",
+      "name": "goverdhan ",
+      "age": 27,
+      "gender": "male",
+      "village": "gandipet",
+      "phone": "1234567890",
+      "emergency_contact": "",
+      "created_at": "2025-09-21T03:30:29.537Z"
+    }
+  ],
+  "medicalRecords": []
+}
